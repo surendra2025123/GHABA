@@ -1,0 +1,169 @@
+/* --- Variables & Reset --- */
+:root {
+    --gold: #D4AF37;
+    --dark-green: #111d12;
+    --bg-white: #ffffff;
+    --light-gray: #f8f8f8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-white);
+    color: #333;
+}
+
+/* --- Navigation & Announcement --- */
+.top-announcement {
+    background: var(--dark-green);
+    color: var(--gold);
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.luxury-nav {
+    padding: 40px 20px;
+    text-align: center;
+    background: white;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.brand-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 45px;
+    letter-spacing: 12px;
+    color: var(--dark-green);
+    font-weight: 700;
+}
+
+.nav-links {
+    margin-top: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #666;
+    margin: 0 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+/* --- Hero Section --- */
+.hero-section {
+    height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--light-gray);
+    padding: 20px;
+}
+
+.hero-box {
+    background: white;
+    padding: 60px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+    max-width: 800px;
+    border: 1px solid #eee;
+}
+
+.tagline { color: var(--gold); font-size: 11px; letter-spacing: 5px; font-weight: bold; }
+.hero-box h1 { font-family: 'Cinzel', serif; font-size: 48px; margin: 15px 0; letter-spacing: 5px; }
+.hero-box p { font-size: 14px; color: #777; font-weight: 300; }
+.gold-divider { width: 50px; height: 2px; background: var(--gold); margin: 20px auto; }
+
+/* --- Jewelry Grid --- */
+.main-container { max-width: 1100px; margin: 60px auto; padding: 0 20px; }
+.jewelry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+.j-card {
+    position: relative;
+    height: 450px;
+    background-color: #444;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    text-decoration: none;
+    overflow: hidden;
+    transition: 0.5s;
+}
+
+.festive-img { background-image: url('https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=800'); }
+.model-img { background-image: url('https://images.unsplash.com/photo-1573408302185-9146fe634ad0?auto=format&fit=crop&w=800'); }
+.best-img { background-image: url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800'); }
+.necklace-img { background-image: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800'); }
+
+.full-row { grid-column: span 2; height: 350px; }
+
+.j-overlay { 
+    width: 100%; 
+    padding: 0; 
+    background: linear-gradient(transparent, rgba(0,0,0,0.7)); 
+    color: white; 
+}
+
+.j-overlay h2 { padding: 0 30px 20px; font-family: 'Cinzel', serif; font-size: 28px; }
+
+.j-footer { padding: 15px 30px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; }
+.yellow-tag { background: #f1c40f; color: #333; }
+.green-tag { background: #1b2e1b; color: #fff; }
+
+.j-card:hover { transform: translateY(-10px); }
+
+/* --- Experience Section --- */
+.experience-section {
+    background: var(--dark-green);
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.experience-content { max-width: 700px; margin: 0 auto; }
+.sub-head { color: var(--gold); letter-spacing: 4px; font-size: 12px; }
+.experience-section h2 { font-family: 'Cinzel', serif; font-size: 40px; margin: 20px 0; }
+.experience-section p { font-weight: 200; margin-bottom: 40px; line-height: 1.8; color: #ccc; }
+
+.luxury-actions { display: flex; justify-content: center; gap: 20px; }
+.btn-gold { background: var(--gold); color: white; padding: 15px 35px; text-decoration: none; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
+.btn-outline { border: 1px solid var(--gold); color: var(--gold); padding: 15px 35px; text-decoration: none; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
+
+/* --- WhatsApp Float --- */
+.float-wa {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #25D366;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+
+/* --- Footer --- */
+.luxury-footer { padding: 40px; text-align: center; background: #fafafa; border-top: 1px solid #eee; }
+.footer-wrap p { font-size: 11px; color: #999; margin-bottom: 10px; }
+.footer-bottom-links a { color: #555; font-size: 11px; margin: 0 10px; text-decoration: none; }
+
+/* Mobile View */
+@media (max-width: 768px) {
+    .jewelry-grid { grid-template-columns: 1fr; }
+    .full-row { grid-column: span 1; }
+    .hero-box { padding: 30px; }
+    .brand-logo { font-size: 30px; }
+}

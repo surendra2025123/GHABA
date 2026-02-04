@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>GHABA | Luxury Admin Panel</title>
+    <style>
+        :root { --gold: #d4af37; --dark: #111; }
+        body { background: #f4f4f4; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; }
+        .admin-box { max-width: 800px; margin: 30px auto; padding: 30px; background: #fff; border-top: 5px solid var(--gold); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h2 { font-family: 'Cinzel', serif; color: var(--dark); border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #666; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; box-sizing: border-box; border-radius: 4px; margin-bottom: 5px; }
+        
+        /* Dual Input Styling */
+        .dual-input { background: #fafafa; padding: 15px; border-radius: 5px; border: 1px dashed #ccc; margin-bottom: 10px; }
+        .dual-input span { display: block; text-align: center; font-size: 10px; color: #999; margin: 5px 0; font-weight: bold; }
+        
+        .btn-save { background: var(--dark); color: white; width: 100%; padding: 15px; border: none; cursor: pointer; font-weight: bold; letter-spacing: 2px; transition: 0.3s; }
+        .btn-save:hover { background: var(--gold); opacity: 0.9; }
+        .btn-save:disabled { background: #ccc; cursor: not-allowed; }
+        
+        .product-list-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; }
+        .product-info img { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; margin-right: 10px; vertical-align: middle; }
+        
+        #admin-content { display: none; }
+        .loading-overlay { display: none; color: var(--gold); font-weight: bold; margin-top: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div id="login-box" class="admin-box" style="text-align:center;">
+        <h2>Admin Access</h2>
+        <input type="password" id="admin-pass" placeholder="Password daalein" style="padding:12px; width:80%; margin:20px 0; border:1px solid #ddd;">
+        <br>
+        <button onclick="checkLogin()" style="background:var(--gold); color:white; padding:12px 40px; border:none; cursor:pointer; font-weight:bold;">LOGIN</button>
+    </div>
+
+    <div id="admin-content">
+        <div class="admin-box">
+            <h2>Add New Luxury Product</h2>
+            
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" id="p-name" placeholder="E.g. Royal Golden Necklace">
+            </div>
+
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" id="p-price" placeholder="E.g. 15000">
+            </div>
+
+            <div class="form-group">
+                <label>Select Category</label>
+                <select id="p-category">
+                    <option value="festive">Festive Sale</option>
+                    <option value="model">Model Collection</option>
+                    <option value="necklace">Necklace Collection</option>
+                    <option value="queen">Queenling It</option>
+                    <option value="best-seller">Best Seller</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Product Images (Choose File OR Paste URL)</label>
+                
+                <div class="dual-input">
+                    <input type="file" accept="image/*" onchange="encodeImageFileAsURL(this, 'img1')">
+                    <span>— OR —</span>
+                    <input type="text" id="img1" placeholder="Paste Image 1 URL">
+                </div>
+
+                <div class="dual-input">
+                    <input type="file" accept="image/*" onchange="encodeImageFileAsURL(this, 'img2')">
+                    <span>— OR —</span>
+                    <input type="text" id="img2" placeholder="Paste Image 2 URL">
+                </div>
+
+                <div class="dual-input">
+                    <input type="file" accept="image/*" onchange="encodeImageFileAsURL(this, 'img3')">
+                    <span>— OR —</span>
+                    <input type="text" id="img3" placeholder="Paste Image 3 URL">
+                </div>
+
+                <div class="dual-input">
+                    <input type="file" accept="image/*" onchange="encodeImageFileAsURL(this, 'img4')">
+                    <span>— OR —</span>
+                    <input type="text" id="img4" placeholder="Paste Image 4 URL">
+                </div>
+            </div>
+
+            <button id="save-btn" onclick="addProduct()" class="btn-save">SAVE TO CLOUD</button>
+            <div id="loader" class="loading-overlay">Saving to Google Sheets... Please wait.</div>
+        </div>
+
+        <div class="admin-box">
+            <h3>Manage Products (Cloud Data)</h3>
+            <div id="admin-product-list">Loading products from cloud...</div>
+        </div>
+    </div>
+
+    <script>
+        // AAPKA GOOGLE WEB APP URL
+        const SHEET_URL = "https://script.google.com/macros/s/AKfycbzlhY0br_dnRL53IFc4LmccD6kPNG74fr7JD7lsa4NSKtgujkS40iLsQopafPDXMykV/exec"; 
+        const PASS = "ghaba123";
+
+        function checkLogin() {
+            if(document.getElementById('admin-pass').value === PASS) {
+                document.getElementById('login-box').style.display = 'none';
+                document.getElementById('admin-content').style.display = 'block';
+                loadAdminProducts();
+            } else { alert("Galat Password!"); }
+        }
+
+        function encodeImageFileAsURL(element, targetId) {
+            let file = element.files[0];
+            let reader = new FileReader();
+            reader.onloadend = function() {
+                document.getElementById(targetId).value = reader.result;
+            }
+            if (file) { reader.readAsDataURL(file); }
+        }
+
+        async function addProduct() {
+            let name = document.getElementById('p-name').value;
+            let price = document.getElementById('p-price').value;
+            let cat = document.getElementById('p-category').value;
+            let btn = document.getElementById('save-btn');
+            let loader = document.getElementById('loader');
+
+            let images = [
+                document.getElementById('img1').value,
+                document.getElementById('img2').value,
+                document.getElementById('img3').value,
+                document.getElementById('img4').value
+            ].filter(link => link.trim() !== "");
+
+            if(!name || !price || images.length === 0) { 
+                alert("Sari details bharein!"); 
+                return; 
+            }
+
+            btn.disabled = true;
+            loader.style.display = "block";
+
+            let productData = {
+                id: Date.now(),
+                name: name,
+                price: price,
+                cat: cat,
+                img: images
+            };
+
+            try {
+                await fetch(SHEET_URL, {
+                    method: "POST",
+                    mode: "no-cors", 
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(productData)
+                });
+
+                alert("Product Cloud par save ho gaya!");
+                location.reload();
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Save nahi ho paya! URL check karein ya internet.");
+            } finally {
+                btn.disabled = false;
+                loader.style.display = "none";
+            }
+        }
+
+        async function loadAdminProducts() {
+            let list = document.getElementById('admin-product-list');
+            
+            try {
+                const response = await fetch(SHEET_URL);
+                const products = await response.json();
+                
+                if(!products || products.length === 0) {
+                    list.innerHTML = "Cloud par koi product nahi hai.";
+                    return;
+                }
+
+                list.innerHTML = products.map(p => {
+                    let mainImg = Array.isArray(p.img) ? p.img[0] : p.img;
+                    return `
+                    <div class="product-list-item">
+                        <div class="product-info">
+                            <img src="${mainImg}" onerror="this.src='https://via.placeholder.com/50'">
+                            <span><b>${p.name}</b><br>
+                            <small>${p.cat.toUpperCase()} - ₹${p.price}</small></span>
+                        </div>
+                        <small style="color:#999;">Edit via Google Sheet</small>
+                    </div>`;
+                }).reverse().join('');
+
+            } catch (error) {
+                list.innerHTML = "Data load nahi ho paya. URL check karein.";
+            }
+        }
+    </script>
+</body>
+</html>
